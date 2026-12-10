@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="g" x1="0.1" y1="0.05" x2="0.8" y2="0.95">
-      <stop offset="0" stop-color="#ffb86b"/><stop offset="0.45" stop-color="#ff9f5b"/>
-      <stop offset="0.75" stop-color="#8f7fe8"/><stop offset="1" stop-color="#6f5fd6"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#6f5fd6"/><stop offset="1" stop-color="#413a5c"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0.15" y1="0.05" x2="0.75" y2="0.95">
+      <stop offset="0" stop-color="#ffd58a"/><stop offset="1" stop-color="#ff9f5b"/>
     </linearGradient>
     <mask id="m">
       <rect width="512" height="512" fill="#000"/>
@@ -10,9 +12,9 @@
       <circle cx="334" cy="198" r="132" fill="#000"/>
     </mask>
   </defs>
-  <rect width="512" height="512" rx="114" fill="#e6e0f6"/>
+  <rect width="512" height="512" rx="114" fill="url(#bg)"/>
   <g >
     <rect width="512" height="512" fill="url(#g)" mask="url(#m)"/>
-    <circle cx="368" cy="168" r="22" fill="#ff9f5b"/>
+    <circle cx="368" cy="168" r="22" fill="#ffd58a"/>
   </g>
 </svg>
