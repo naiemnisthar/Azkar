@@ -79,13 +79,17 @@
     justify-content:center;
     align-items:flex-start;
     min-height:100vh;
+    min-height:100dvh;
     padding:24px 12px;
     color:var(--ink);
   }
   .phone{
     width:100%;
     max-width:400px;
-    min-height:760px;
+    /* Fixed to the screen height (minus body padding) so the page itself never
+       scrolls: the header + progress card stay put and only .azkar-list scrolls. */
+    height:calc(100vh - 48px);
+    height:calc(100dvh - 48px);
     background: var(--bg-1);
     border-radius:44px;
     padding:22px 18px 30px;
@@ -97,6 +101,9 @@
   }
   .screen{ display:none; flex-direction:column; height:100%; animation: fade .35s ease; }
   .screen.active{ display:flex; }
+  /* Very short screens: let the home screen scroll inside the frame instead of clipping. */
+  #home{ overflow-y:auto; -ms-overflow-style:none; scrollbar-width:none; }
+  #home::-webkit-scrollbar{ display:none; }
   @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
 
   /* ---------- HOME ---------- */
@@ -175,7 +182,9 @@
   .progress-fill.morning{ background: linear-gradient(90deg, var(--sun-1), var(--sun-2)); }
   .progress-fill.evening{ background: linear-gradient(90deg, var(--moon-1), var(--moon-2)); }
 
-  .azkar-list{ flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:14px; padding-bottom:10px; -ms-overflow-style:none; scrollbar-width:none; }
+  /* The only scrolling area on a list screen. Side/top padding (offset by the negative
+     margin) gives the cards' soft shadows room so the scroll box doesn't clip them. */
+  .azkar-list{ flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:14px; padding:6px 24px 14px; margin:0 -24px; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; -ms-overflow-style:none; scrollbar-width:none; }
   .azkar-list::-webkit-scrollbar{ display:none; }
 
   .zikr-card{
