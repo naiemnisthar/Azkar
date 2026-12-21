@@ -207,7 +207,7 @@
     align-self:flex-start;
     display:inline-flex; align-items:center; gap:6px;
     border:none; cursor:pointer;
-    font-family:'Noto Sans Malayalam', sans-serif; font-size:13px; font-weight:500;
+    font-family:'Noto Sans Malayalam', sans-serif; font-size:17px; font-weight:600; line-height:1;
     color:var(--ink-soft);
     background:var(--bg-1);
     padding:7px 14px; border-radius:14px;
@@ -231,6 +231,34 @@
   }
   .zikr-card.ml-open .ml-text{ display:block; animation: fade .25s ease; }
   @media (prefers-reduced-motion: reduce){ .zikr-card.ml-open .ml-text{ animation:none; } .ml-toggle svg{ transition:none; } }
+  .zikr-tools{ align-self:flex-start; display:flex; gap:8px; flex-wrap:wrap; }
+  .tr-toggle{
+    display:inline-flex; align-items:center; gap:6px;
+    border:none; cursor:pointer;
+    font-family:'Baloo 2', sans-serif; font-size:14px; font-weight:700; line-height:1;
+    color:var(--ink-soft);
+    background:var(--bg-1);
+    padding:8px 14px; border-radius:14px;
+    box-shadow: 4px 4px 9px var(--shadow-d), -3px -3px 8px var(--shadow-l);
+    transition: box-shadow .15s ease, color .2s ease;
+  }
+  .tr-toggle:active{ box-shadow: inset 3px 3px 7px var(--shadow-d), inset -3px -3px 7px var(--shadow-l); }
+  .tr-toggle:focus-visible{ outline:2px solid var(--evening-ink); outline-offset:3px; }
+  .tr-toggle svg{ width:15px; height:15px; transition: transform .25s ease; }
+  .zikr-card.tr-open .tr-toggle{ color:var(--ink); }
+  .zikr-card.tr-open .tr-toggle svg{ transform: rotate(180deg); }
+  .tr-text{
+    display:none;
+    direction:ltr; text-align:left;
+    font-family:'Baloo 2', sans-serif;
+    font-size:15px; line-height:1.75;
+    color:var(--ink);
+    background:var(--bg-1);
+    padding:12px 14px; border-radius:16px;
+    box-shadow: inset 4px 4px 9px var(--shadow-d), inset -4px -4px 9px var(--shadow-l);
+  }
+  .zikr-card.tr-open .tr-text{ display:block; animation: fade .25s ease; }
+  @media (prefers-reduced-motion: reduce){ .zikr-card.tr-open .tr-text{ animation:none; } .tr-toggle svg{ transition:none; } }
   .zikr-meta{ display:flex; align-items:center; justify-content:space-between; }
   .zikr-note{ font-size:12px; color:var(--ink-soft); direction:rtl; }
 
@@ -435,13 +463,54 @@ const ML = [
   { ml:"അല്ലാഹുവിനെ സ്തുതിച്ചുകൊണ്ട് ഞാൻ അവനെ പരിശുദ്ധപ്പെടുത്തുന്നു." },
 ];
 if (ML.length !== LIST.length) console.error('ML length mismatch', ML.length, LIST.length);
-LIST.forEach((z, i) => Object.assign(z, ML[i] || {}));
+
+// English transliteration of the Arabic, same order as LIST. tr = morning (or the only) text, tre = evening wording where it differs.
+const TR = [
+  { tr:"Allahu la ilaha illa huwal-Hayyul-Qayyum. La ta'khudhuhu sinatun wa la nawm. Lahu ma fis-samawati wa ma fil-ard. Man dhal-ladhi yashfa'u 'indahu illa bi-idhnih. Ya'lamu ma bayna aydihim wa ma khalfahum. Wa la yuhituna bishay'in min 'ilmihi illa bima sha'. Wasi'a kursiyyuhus-samawati wal-ard. Wa la ya'uduhu hifdhuhuma. Wa huwal-'Aliyyul-'Azim." },
+  { tr:"Amanar-Rasulu bima unzila ilayhi mir-rabbihi wal-mu'minun. Kullun amana billahi wa mala'ikatihi wa kutubihi wa rusulihi, la nufarriqu bayna ahadin min rusulih. Wa qalu sami'na wa ata'na. Ghufranaka rabbana wa ilaykal-masir. La yukallifullahu nafsan illa wus'aha. Laha ma kasabat wa 'alayha ma iktasabat. Rabbana la tu'akhidhna in nasina aw akhta'na. Rabbana wa la tahmil 'alayna isran kama hamaltahu 'alal-ladhina min qablina. Rabbana wa la tuhammilna ma la taqata lana bih. Wa'fu 'anna waghfir lana warhamna. Anta mawlana fansurna 'alal-qawmil-kafirin." },
+  { tr:"Bismillahir-Rahmanir-Rahim. Qul huwallahu ahad. Allahus-samad. Lam yalid wa lam yulad. Wa lam yakul-lahu kufuwan ahad." },
+  { tr:"Bismillahir-Rahmanir-Rahim. Qul a'udhu birabbil-falaq. Min sharri ma khalaq. Wa min sharri ghasiqin idha waqab. Wa min sharrin-naffathati fil-'uqad. Wa min sharri hasidin idha hasad." },
+  { tr:"Bismillahir-Rahmanir-Rahim. Qul a'udhu birabbin-nas. Malikin-nas. Ilahin-nas. Min sharril-waswasil-khannas. Alladhi yuwaswisu fi suduril-nas. Minal-jinnati wan-nas." },
+  { tr:"Asbahna wa asbahal-mulku lillah, walhamdu lillah. La ilaha illallahu wahdahu la sharika lah. Lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir. Rabbi as'aluka khayra ma fi hadhal-yawmi wa khayra ma ba'dah. Wa a'udhu bika min sharri ma fi hadhal-yawmi wa sharri ma ba'dah. Rabbi a'udhu bika minal-kasali wa su'il-kibar. Rabbi a'udhu bika min 'adhabin fin-nari wa 'adhabin fil-qabr.",
+    tre:"Amsayna wa amsal-mulku lillah, walhamdu lillah. La ilaha illallahu wahdahu la sharika lah. Lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir. Rabbi as'aluka khayra ma fi hadhihil-laylati wa khayra ma ba'daha. Wa a'udhu bika min sharri ma fi hadhihil-laylati wa sharri ma ba'daha. Rabbi a'udhu bika minal-kasali wa su'il-kibar. Rabbi a'udhu bika min 'adhabin fin-nari wa 'adhabin fil-qabr." },
+  { tr:"Allahumma anta rabbi la ilaha illa anta. Khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastata'tu. A'udhu bika min sharri ma sana'tu. Abu'u laka bini'matika 'alayya, wa abu'u bidhambi faghfir li, fa-innahu la yaghfirudh-dhunuba illa anta." },
+  { tr:"Raditu billahi rabban, wa bil-islami dinan, wa bi-Muhammadin sallallahu 'alayhi wa sallama nabiyyan." },
+  { tr:"Allahumma inni asbahtu ushhiduka, wa ushhidu hamalata 'arshika, wa mala'ikataka, wa jami'a khalqika, annaka antallahu la ilaha illa anta wahdaka la sharika lak, wa anna Muhammadan 'abduka wa rasuluk.",
+    tre:"Allahumma inni amsaytu ushhiduka, wa ushhidu hamalata 'arshika, wa mala'ikataka, wa jami'a khalqika, annaka antallahu la ilaha illa anta wahdaka la sharika lak, wa anna Muhammadan 'abduka wa rasuluk." },
+  { tr:"Allahumma ma asbaha bi min ni'matin aw bi-ahadin min khalqika fa-minka wahdaka la sharika lak, falakal-hamdu wa lakash-shukr.",
+    tre:"Allahumma ma amsa bi min ni'matin aw bi-ahadin min khalqika fa-minka wahdaka la sharika lak, falakal-hamdu wa lakash-shukr." },
+  { tr:"Hasbiyallahu la ilaha illa huwa, 'alayhi tawakkaltu wa huwa rabbul-'arshil-'azim." },
+  { tr:"Bismillahil-ladhi la yadurru ma'a ismihi shay'un fil-ardi wa la fis-sama'i, wa huwas-sami'ul-'alim." },
+  { tr:"Allahumma bika asbahna, wa bika amsayna, wa bika nahya, wa bika namutu, wa ilaykan-nushur.",
+    tre:"Allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namutu, wa ilaykal-masir." },
+  { tr:"Asbahna 'ala fitratil-islam, wa 'ala kalimatil-ikhlas, wa 'ala dini nabiyyina Muhammadin sallallahu 'alayhi wa sallam, wa 'ala millati abina Ibrahima hanifan musliman wa ma kana minal-mushrikin.",
+    tre:"Amsayna 'ala fitratil-islam, wa 'ala kalimatil-ikhlas, wa 'ala dini nabiyyina Muhammadin sallallahu 'alayhi wa sallam, wa 'ala millati abina Ibrahima hanifan musliman wa ma kana minal-mushrikin." },
+  { tr:"Subhanallahi wa bihamdihi 'adada khalqih, wa rida nafsih, wa zinata 'arshih, wa midada kalimatih." },
+  { tr:"Allahumma 'afini fi badani. Allahumma 'afini fi sam'i. Allahumma 'afini fi basari. La ilaha illa anta." },
+  { tr:"Allahumma inni a'udhu bika minal-kufri wal-faqr, wa a'udhu bika min 'adhabil-qabr. La ilaha illa anta." },
+  { tr:"Allahumma inni as'alukal-'afwa wal-'afiyata fid-dunya wal-akhirah. Allahumma inni as'alukal-'afwa wal-'afiyata fi dini wa dunyaya wa ahli wa mali. Allahummastur 'awrati, wa amin raw'ati. Allahumma-hfazni min bayni yadayya, wa min khalfi, wa 'an yamini, wa 'an shimali, wa min fawqi, wa a'udhu bi'azamatika an ughtala min tahti." },
+  { tr:"Ya Hayyu ya Qayyum, bi rahmatika astaghith. Aslih li sha'ni kullahu, wa la takilni ila nafsi tarfata 'ayn." },
+  { tr:"Asbahna wa asbahal-mulku lillahi rabbil-'alamin. Allahumma inni as'aluka khayra hadhal-yawm: fathahu, wa nasrahu, wa nurahu, wa barakatahu, wa hudahu, wa a'udhu bika min sharri ma fihi wa sharri ma ba'dah.",
+    tre:"Amsayna wa amsal-mulku lillahi rabbil-'alamin. Allahumma inni as'aluka khayra hadhihil-layla: fathaha, wa nasraha, wa nuraha, wa barakataha, wa hudaha, wa a'udhu bika min sharri ma fiha wa sharri ma ba'daha." },
+  { tr:"Allahumma 'alimal-ghaybi wash-shahadah, fatiras-samawati wal-ard, rabba kulli shay'in wa malikah, ash-hadu an la ilaha illa anta. A'udhu bika min sharri nafsi, wa min sharrish-shaytani wa shirkih, wa an aqtarifa 'ala nafsi su'an, aw ajurrahu ila muslim." },
+  { tr:"A'udhu bikalimatillahit-tammati min sharri ma khalaq." },
+  { tr:"Allahumma salli wa sallim wa barik 'ala nabiyyina Muhammad." },
+  { tr:"Allahumma inna na'udhu bika an nushrika bika shay'an na'lamuh, wa nastaghfiruka lima la na'lamuh." },
+  { tr:"Allahumma inni a'udhu bika minal-hammi wal-hazan, wa a'udhu bika minal-'ajzi wal-kasal, wa a'udhu bika minal-jubni wal-bukhl, wa a'udhu bika min ghalabatid-dayni wa qahrir-rijal." },
+  { tr:"Astaghfirullahal-'Azimal-ladhi la ilaha illa huwal-Hayyul-Qayyumu wa atubu ilayh." },
+  { tr:"Ya Rabbi lakal-hamdu kama yanbaghi li-jalali wajhika wa li-'azimi sultanik." },
+  { tr:"La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa 'ala kulli shay'in qadir." },
+  { tr:"Allahumma anta rabbi la ilaha illa anta, 'alayka tawakkaltu, wa anta rabbul-'arshil-'azim. Ma sha'allahu kan, wa ma lam yasha' lam yakun, wa la hawla wa la quwwata illa billahil-'Aliyyil-'Azim. A'lamu anna Allaha 'ala kulli shay'in qadir, wa anna Allaha qad ahata bikulli shay'in 'ilma. Allahumma inni a'udhu bika min sharri nafsi, wa min sharri kulli dabbatin anta akhidhun binasiyatiha. Inna rabbi 'ala siratin mustaqim." },
+  { tr:"Subhanallahi wa bihamdih." },
+];
+if (TR.length !== LIST.length) console.error('TR length mismatch', TR.length, LIST.length);
+LIST.forEach((z, i) => Object.assign(z, ML[i] || {}, TR[i] || {}));
 
 const times = n => n === 1 ? "مرة واحدة" : n === 2 ? "مرتان" : n <= 10 ? n + " مرات" : n + " مرة";
 const fmtNote = z => (z.label ? z.label + " — " : "") + times(z.target);
 const DATA = {
-  morning: LIST.filter(z => z.m).map(z => ({ text: z.m, ml: z.ml, note: fmtNote(z), target: z.target })),
-  evening: LIST.map(z => ({ text: z.e === undefined ? z.m : z.e, ml: z.mle || z.ml, note: fmtNote(z), target: z.target }))
+  morning: LIST.filter(z => z.m).map(z => ({ text: z.m, ml: z.ml, tr: z.tr, note: fmtNote(z), target: z.target })),
+  evening: LIST.map(z => ({ text: z.e === undefined ? z.m : z.e, ml: z.mle || z.ml, tr: z.tre || z.tr, note: fmtNote(z), target: z.target }))
                .filter(z => z.text),
 };
 
@@ -460,12 +529,21 @@ function buildList(key){
     card.id = `${key}-card-${i}`;
     card.innerHTML = `
       <div class="zikr-text">${zikr.text}</div>
-      ${zikr.ml ? `
-      <button class="ml-toggle" id="${key}-mlbtn-${i}" aria-expanded="false" aria-controls="${key}-ml-${i}" onclick="toggleMl('${key}', ${i})">
-        <span>മലയാളം അർത്ഥം</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="ml-text" id="${key}-ml-${i}" lang="ml">${zikr.ml}</div>` : ''}
+      ${zikr.ml || zikr.tr ? `
+      <div class="zikr-tools">
+        ${zikr.ml ? `
+        <button class="ml-toggle" id="${key}-mlbtn-${i}" aria-expanded="false" aria-controls="${key}-ml-${i}" aria-label="മലയാളം അർത്ഥം" title="മലയാളം അർത്ഥം" onclick="toggleMl('${key}', ${i})">
+          <span>മ</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>` : ''}
+        ${zikr.tr ? `
+        <button class="tr-toggle" id="${key}-trbtn-${i}" aria-expanded="false" aria-controls="${key}-tr-${i}" aria-label="English transliteration" title="English transliteration" onclick="toggleTr('${key}', ${i})">
+          <span>T</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>` : ''}
+      </div>
+      ${zikr.ml ? `<div class="ml-text" id="${key}-ml-${i}" lang="ml">${zikr.ml}</div>` : ''}
+      ${zikr.tr ? `<div class="tr-text" id="${key}-tr-${i}" lang="en">${zikr.tr}</div>` : ''}` : ''}
       <div class="zikr-meta">
         <span class="zikr-note">${zikr.note}</span>
         <button class="counter-btn ${key === 'morning' ? 'morning-c' : 'evening-c'}" id="${key}-btn-${i}" onclick="tap('${key}', ${i})"></button>
@@ -479,6 +557,12 @@ function toggleMl(key, i){
   const card = document.getElementById(`${key}-card-${i}`);
   const open = card.classList.toggle('ml-open');
   document.getElementById(`${key}-mlbtn-${i}`).setAttribute('aria-expanded', open);
+}
+
+function toggleTr(key, i){
+  const card = document.getElementById(`${key}-card-${i}`);
+  const open = card.classList.toggle('tr-open');
+  document.getElementById(`${key}-trbtn-${i}`).setAttribute('aria-expanded', open);
 }
 
 function tap(key, i){
